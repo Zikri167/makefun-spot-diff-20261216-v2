@@ -1,0 +1,223 @@
+// The Velvet Grand Hotel — scene catalogue.
+// Twelve hand-dressed rooms of one old luxury hotel, ten differences each.
+// A difference is [kind, x, y, change, label]; x,y is the click centre in
+// panel space (580 x 430) and `change` says how the altered panel differs:
+// gone | add | color | size | shift | pattern | text | count.
+
+export const PANEL_W = 580;
+export const PANEL_H = 430;
+
+const D = (kind, x, y, change, label) => ({ kind, x, y, change, label });
+
+export const SCENES = [
+  {
+    id: 'lobby', name: 'The Grand Lobby', sub: 'Marble, brass and a cat who owns the place',
+    hero: 'lobby', seed: 1101, pattern: 'damask', floor: 'checker',
+    pal: { wall: '#5b2740', wall2: '#7a3554', trim: '#d9a441', floor: '#3a2430', floor2: '#e8dcc4', accent: '#c94f6d', accent2: '#2e7d74', dark: '#2a1420', glow: '#ffd98a' },
+    diffs: [
+      D('clock', 84, 82, 'text', 'The lobby clock tells a different hour'),
+      D('cat', 196, 356, 'gone', 'The lobby cat has vanished from the rug'),
+      D('lamp', 318, 74, 'color', 'A chandelier shade turned teal'),
+      D('suitcase', 478, 338, 'pattern', 'The big suitcase lost its stripes'),
+      D('plant', 516, 168, 'size', 'The palm by the stairs grew taller'),
+      D('sign', 300, 168, 'text', 'The desk sign changed its room number'),
+      D('bell', 128, 238, 'add', 'A second desk bell appeared'),
+      D('painting', 452, 84, 'pattern', 'The portrait gained a moon'),
+      D('hat', 232, 132, 'color', 'The hat on the stand turned green'),
+      D('key', 392, 262, 'gone', 'The brass key left its hook'),
+    ],
+  },
+  {
+    id: 'patisserie', name: 'The Patisserie', sub: 'Cakes under glass, sugar in the air',
+    hero: 'patisserie', seed: 2202, pattern: 'stripes', floor: 'tiles',
+    pal: { wall: '#f2d7c4', wall2: '#e8b48f', trim: '#8a4b2a', floor: '#7a4a34', floor2: '#f6e3cd', accent: '#d96a7b', accent2: '#7fb069', dark: '#4a2a1c', glow: '#ffe9b8' },
+    diffs: [
+      D('cake', 96, 120, 'color', 'The tall cake turned pistachio'),
+      D('cup', 214, 292, 'count', 'One teacup is missing from the row'),
+      D('sign', 330, 66, 'text', 'The menu board price changed'),
+      D('jar', 472, 116, 'gone', 'A sweet jar left the top shelf'),
+      D('bird', 516, 226, 'add', 'A sparrow landed on the counter'),
+      D('flower', 140, 212, 'color', 'The counter flowers turned violet'),
+      D('teapot', 286, 196, 'size', 'The teapot swelled up'),
+      D('ribbon', 404, 300, 'gone', 'The gift box lost its ribbon bow'),
+      D('candle', 66, 330, 'pattern', 'The candle gained polka dots'),
+      D('cat', 452, 356, 'shift', 'The bakery cat shuffled sideways'),
+    ],
+  },
+  {
+    id: 'library', name: 'The Library', sub: 'Ten thousand books and one ladder',
+    hero: 'library', seed: 3303, pattern: 'damask', floor: 'planks',
+    pal: { wall: '#274036', wall2: '#35584a', trim: '#c9a35c', floor: '#4a3220', floor2: '#6b4a2e', accent: '#b5533c', accent2: '#d9a441', dark: '#16241d', glow: '#ffdf9e' },
+    diffs: [
+      D('book', 78, 96, 'color', 'A spine on the top shelf turned red'),
+      D('globe', 492, 300, 'pattern', 'The globe redrew its continents'),
+      D('lamp', 300, 84, 'gone', 'A reading lamp went missing'),
+      D('cat', 150, 352, 'shift', 'The library cat moved along the rug'),
+      D('clock', 430, 92, 'text', 'The wall clock jumped an hour'),
+      D('plant', 540, 150, 'size', 'The fern by the window grew'),
+      D('painting', 196, 150, 'add', 'A small portrait appeared between shelves'),
+      D('candle', 352, 238, 'count', 'One candle of three went out of the row'),
+      D('key', 96, 244, 'gone', 'The cabinet key vanished'),
+      D('hat', 262, 330, 'color', 'The forgotten hat turned mustard'),
+    ],
+  },
+  {
+    id: 'ballroom', name: 'The Ballroom', sub: 'Velvet curtains and a string quartet',
+    hero: 'ballroom', seed: 4404, pattern: 'arches', floor: 'parquet',
+    pal: { wall: '#3d2b5c', wall2: '#553d7d', trim: '#e3b959', floor: '#5c3a26', floor2: '#8a5c38', accent: '#c94f6d', accent2: '#7fb3d5', dark: '#221638', glow: '#ffe6a3' },
+    diffs: [
+      D('star', 110, 78, 'add', 'An extra star joined the garland'),
+      D('balloon', 470, 120, 'color', 'A balloon turned sky blue'),
+      D('candle', 210, 250, 'count', 'The candelabrum lost a candle'),
+      D('ribbon', 340, 96, 'gone', 'A curtain ribbon disappeared'),
+      D('flower', 84, 320, 'size', 'The floor vase bouquet grew'),
+      D('sign', 300, 330, 'text', 'The dance card changed its number'),
+      D('bird', 520, 262, 'gone', 'The dove left the balcony rail'),
+      D('lamp', 180, 140, 'color', 'A sconce shade turned rose'),
+      D('painting', 420, 216, 'pattern', 'The mural gained a sun'),
+      D('dog', 452, 362, 'shift', 'The little dog trotted sideways'),
+    ],
+  },
+  {
+    id: 'atelier', name: 'The Toy Atelier', sub: 'Where the hotel mends its rocking horses',
+    hero: 'atelier', seed: 5505, pattern: 'stars', floor: 'planks',
+    pal: { wall: '#2e4a6b', wall2: '#3d628c', trim: '#e0a458', floor: '#54402c', floor2: '#77603f', accent: '#e0655a', accent2: '#f2c14e', dark: '#1a2c42', glow: '#ffe2a8' },
+    diffs: [
+      D('toy', 104, 140, 'color', 'The toy train turned green'),
+      D('balloon', 486, 84, 'gone', 'A balloon popped out of the bunch'),
+      D('jar', 250, 84, 'count', 'One button jar is missing'),
+      D('kite', 382, 150, 'pattern', 'The kite swapped stripes for dots'),
+      D('cat', 470, 350, 'add', 'A cat snuck onto the workbench rug'),
+      D('lamp', 160, 262, 'size', 'The desk lamp grew taller'),
+      D('sign', 320, 262, 'text', 'The repair ticket changed its number'),
+      D('book', 66, 330, 'gone', 'A storybook left the stool'),
+      D('star', 540, 220, 'color', 'The hanging star turned coral'),
+      D('key', 228, 356, 'shift', 'The wind-up key slid across the bench'),
+    ],
+  },
+  {
+    id: 'aquarium', name: 'The Aquarium Bar', sub: 'Cocktails beside a wall of blue',
+    hero: 'aquarium', seed: 6606, pattern: 'bubbles', floor: 'tiles',
+    pal: { wall: '#0f3a4a', wall2: '#17607a', trim: '#7fd1c0', floor: '#12303e', floor2: '#1d5468', accent: '#f28c5a', accent2: '#ffd166', dark: '#081f29', glow: '#b8f1e4' },
+    diffs: [
+      D('fish', 120, 130, 'color', 'A reef fish turned orange'),
+      D('shell', 470, 330, 'gone', 'A shell left the bar counter'),
+      D('bottle', 300, 92, 'count', 'One bottle is missing from the shelf'),
+      D('plant', 528, 180, 'size', 'The seaweed frond grew taller'),
+      D('sign', 196, 262, 'text', 'The cocktail board changed its price'),
+      D('star', 392, 160, 'add', 'A starfish appeared on the glass'),
+      D('cup', 84, 300, 'pattern', 'A glass gained stripes'),
+      D('bird', 452, 84, 'gone', 'The paper crane vanished'),
+      D('lamp', 250, 352, 'color', 'A table lamp turned amber'),
+      D('fish', 340, 262, 'shift', 'A silver fish darted sideways'),
+    ],
+  },
+  {
+    id: 'rooftop', name: 'The Rooftop Garden', sub: 'Lanterns above the sleeping city',
+    hero: 'rooftop', seed: 7707, pattern: 'stars', floor: 'tiles',
+    pal: { wall: '#1d2a52', wall2: '#2e4278', trim: '#e8c476', floor: '#3c4a3a', floor2: '#5a7050', accent: '#e8836b', accent2: '#8fd0a8', dark: '#111a36', glow: '#ffe9b0' },
+    diffs: [
+      D('moon', 492, 74, 'pattern', 'The moon gained a crater ring'),
+      D('plant', 96, 300, 'size', 'A potted olive grew'),
+      D('bird', 220, 110, 'add', 'An owl arrived on the pergola'),
+      D('lamp', 340, 180, 'color', 'A paper lantern turned pink'),
+      D('flower', 452, 280, 'count', 'One rose is missing from the planter'),
+      D('cat', 180, 366, 'gone', 'The rooftop cat slipped away'),
+      D('sign', 300, 320, 'text', 'The herb label changed its word'),
+      D('cup', 520, 360, 'gone', 'A teacup left the garden table'),
+      D('star', 110, 84, 'count', 'One star left the string of lights'),
+      D('umbrella', 410, 130, 'color', 'The parasol turned teal'),
+    ],
+  },
+  {
+    id: 'arcade', name: 'The Shopping Arcade', sub: 'Twelve tiny shops under one glass roof',
+    hero: 'arcade', seed: 8808, pattern: 'arches', floor: 'checker',
+    pal: { wall: '#6b3a2a', wall2: '#8a5138', trim: '#e8c476', floor: '#4a2e22', floor2: '#e6d3ae', accent: '#2e7d74', accent2: '#d96a7b', dark: '#38200f', glow: '#ffe6ae' },
+    diffs: [
+      D('umbrella', 96, 150, 'pattern', 'A shop umbrella swapped its pattern'),
+      D('sign', 300, 76, 'text', 'The arcade sign changed its number'),
+      D('hat', 478, 140, 'color', 'A window hat turned plum'),
+      D('suitcase', 150, 344, 'gone', 'A suitcase left the shop step'),
+      D('flower', 376, 264, 'size', 'A window bouquet grew'),
+      D('bell', 520, 300, 'add', 'A shop bell appeared by the door'),
+      D('jar', 226, 190, 'count', 'One jar is missing from the stall'),
+      D('dog', 330, 362, 'shift', 'The arcade dog wandered sideways'),
+      D('lamp', 84, 262, 'color', 'A lantern turned emerald'),
+      D('ticket', 452, 226, 'gone', 'A price ticket vanished'),
+    ],
+  },
+  {
+    id: 'baths', name: 'The Marble Baths', sub: 'Steam, tiles and very old plumbing',
+    hero: 'baths', seed: 9909, pattern: 'tiles', floor: 'tiles',
+    pal: { wall: '#cfe4dd', wall2: '#a8ccc2', trim: '#b98a3c', floor: '#7fa8a0', floor2: '#e8f2ec', accent: '#2e7d74', accent2: '#d96a7b', dark: '#2c4a44', glow: '#fff3c9' },
+    diffs: [
+      D('plant', 84, 160, 'size', 'A fern by the pool grew'),
+      D('cup', 470, 120, 'gone', 'A cup left the marble ledge'),
+      D('fish', 296, 320, 'add', 'A goldfish appeared in the pool'),
+      D('sign', 196, 84, 'text', 'The tile sign changed its number'),
+      D('flower', 520, 260, 'color', 'The orchid turned coral'),
+      D('candle', 130, 300, 'count', 'One candle is missing by the steps'),
+      D('shell', 392, 180, 'pattern', 'A shell gained stripes'),
+      D('bird', 416, 62, 'gone', 'The mosaic bird vanished'),
+      D('lamp', 250, 200, 'color', 'A wall lamp turned rose'),
+      D('cat', 362, 388, 'shift', 'The bathhouse cat padded sideways'),
+    ],
+  },
+  {
+    id: 'cinema', name: 'The Little Cinema', sub: 'One screen, forty velvet seats',
+    hero: 'cinema', seed: 10110, pattern: 'stars', floor: 'carpet',
+    pal: { wall: '#33182b', wall2: '#4d2440', trim: '#d9a441', floor: '#4a1f2e', floor2: '#6b2d42', accent: '#e8c476', accent2: '#7fb3d5', dark: '#1d0d18', glow: '#ffe9b8' },
+    diffs: [
+      D('star', 300, 120, 'pattern', 'The film star gained a ring'),
+      D('ticket', 96, 300, 'gone', 'A ticket stub left the armrest'),
+      D('lamp', 510, 150, 'color', 'A sconce turned mint'),
+      D('sign', 452, 300, 'text', 'The seat sign changed its number'),
+      D('cup', 180, 356, 'count', 'One soda cup is missing'),
+      D('cat', 392, 368, 'add', 'A cat claimed a cinema seat'),
+      D('painting', 84, 110, 'pattern', 'The poster gained a moon'),
+      D('ribbon', 220, 210, 'gone', 'A curtain tie-back vanished'),
+      D('hat', 520, 350, 'color', 'A left-behind hat turned blue'),
+      D('moon', 150, 180, 'size', 'The screen moon grew'),
+    ],
+  },
+  {
+    id: 'terrace', name: 'The Winter Terrace', sub: 'Hot chocolate while the snow falls',
+    hero: 'terrace', seed: 11111, pattern: 'snow', floor: 'planks',
+    pal: { wall: '#46586e', wall2: '#5d748e', trim: '#c98a4b', floor: '#4a3a2c', floor2: '#6b5440', accent: '#c94f6d', accent2: '#a8d8ea', dark: '#26313f', glow: '#ffd98a' },
+    diffs: [
+      D('candle', 104, 250, 'color', 'A lantern candle turned blue'),
+      D('bird', 470, 96, 'gone', 'A robin left the branch'),
+      D('cup', 300, 320, 'count', 'One cocoa mug is missing'),
+      D('sign', 196, 110, 'text', 'The chalkboard changed its number'),
+      D('plant', 528, 300, 'size', 'A little pine grew taller'),
+      D('cat', 150, 368, 'shift', 'The terrace cat slid sideways'),
+      D('star', 380, 80, 'add', 'An extra star joined the garland'),
+      D('umbrella', 84, 130, 'gone', 'A snow umbrella vanished'),
+      D('ribbon', 452, 210, 'color', 'A wreath ribbon turned gold'),
+      D('jar', 262, 200, 'pattern', 'A jam jar gained dots'),
+    ],
+  },
+  {
+    id: 'maproom', name: 'The Map Room', sub: 'Every journey the hotel ever hosted',
+    hero: 'maproom', seed: 12112, pattern: 'damask', floor: 'parquet',
+    pal: { wall: '#54402a', wall2: '#6f5638', trim: '#d9b36a', floor: '#3e2c1c', floor2: '#5c4430', accent: '#2e7d74', accent2: '#c94f6d', dark: '#2c1e12', glow: '#ffe2a8' },
+    diffs: [
+      D('globe', 110, 300, 'color', 'The globe oceans turned teal'),
+      D('sign', 320, 84, 'text', 'The map label changed its number'),
+      D('key', 486, 160, 'gone', 'A cabinet key vanished'),
+      D('plant', 540, 320, 'size', 'A palm in the corner grew'),
+      D('ticket', 236, 216, 'add', 'A train ticket appeared on the table'),
+      D('clock', 452, 84, 'text', 'The travel clock shows another hour'),
+      D('suitcase', 250, 362, 'pattern', 'A suitcase gained polka dots'),
+      D('bird', 84, 110, 'gone', 'The stuffed parrot vanished'),
+      D('lamp', 368, 250, 'color', 'A map lamp turned emerald'),
+      D('book', 150, 190, 'count', 'One atlas is missing from the stack'),
+    ],
+  },
+];
+
+for (const scene of SCENES) {
+  scene.diffs.forEach((d, i) => { d.id = `${scene.id}-${i + 1}`; d.r = 34; });
+}
+
+export const TOTAL_DIFFS = SCENES.reduce((n, s) => n + s.diffs.length, 0);
